@@ -13,7 +13,14 @@ export type NoteSummary = {
   kind: string;
   notebookId: string | null;
   snippet: string;
+  tags: string[];
   updatedAt: string;
+};
+
+export type TagSummary = {
+  id: string;
+  name: string;
+  noteCount: number;
 };
 
 export type NoteDetail = {
@@ -24,5 +31,6 @@ export type NoteDetail = {
   contentJson: JSONContent;
   sourceUrl: string | null;
   trashedAt: string | null;
+  tags: string[];
   updatedAt: string;
 };

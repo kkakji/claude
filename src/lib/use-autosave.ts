@@ -4,11 +4,15 @@ import { useCallback, useEffect, useRef, useState } from "react";
 
 export type SaveState = "idle" | "pending" | "saving" | "saved" | "error";
 
+/** 입력을 멈춘 뒤 저장까지 기다리는 시간(ms). 요구사항 "1~2초"의 가운데 값. */
+export const AUTOSAVE_DELAY_MS = 1500;
+
 /**
  * 변경이 멈추고 delay(ms)가 지나면 save를 부른다.
- * 저장 중에 또 바뀌면 끝난 뒤 한 번 더 저장한다. 페이지를 떠날 때 남은 변경을 내보낸다.
+ * 저장 중에 또 바뀌면 끝난 뒤 한 번 더 저장한다. 페이지를 떠날 때 남은 변경을 내보내고,
+ * 아직 저장되지 않은 변경이 있으면 브라우저의 "떠나시겠습니까?" 확인을 띄운다.
  */
-export function useAutosave<T>(save: (value: T) => Promise<void>, delay = 800) {
+export function useAutosave<T>(save: (value: T) => Promise<void>, delay = AUTOSAVE_DELAY_MS) {
   const [state, setState] = useState<SaveState>("idle");
   const pending = useRef<{ value: T } | null>(null);
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -55,7 +59,11 @@ export function useAutosave<T>(save: (value: T) => Promise<void>, delay = 800) {
   );
 
   useEffect(() => {
-    const onLeave = () => void flush();
+    const onLeave = (e: BeforeUnloadEvent) => {
+      if (!pending.current && !inFlight.current) return;
+      void flush();
+      e.preventDefault();
+    };
     window.addEventListener("beforeunload", onLeave);
     return () => {
       window.removeEventListener("beforeunload", onLeave);
