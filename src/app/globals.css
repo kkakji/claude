@@ -1,0 +1,29 @@
+@import "tailwindcss";
+
+:root {
+  --background: #ffffff;
+  --foreground: #27272a;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: "Pretendard", "Apple SD Gothic Neo", "Noto Sans KR", system-ui, sans-serif;
+}
+
+/* 편집기 본문 기본 스타일 */
+.prose-note {
+  font-size: 15px;
+  line-height: 1.7;
+}
+.prose-note p { margin: 0.4em 0; }
+.prose-note h1 { font-size: 1.6em; font-weight: 700; margin: 0.8em 0 0.4em; }
+.prose-note h2 { font-size: 1.35em; font-weight: 700; margin: 0.8em 0 0.4em; }
+.prose-note h3 { font-size: 1.15em; font-weight: 600; margin: 0.8em 0 0.4em; }
+.prose-note ul { list-style: disc; padding-left: 1.5em; }
+.prose-note ol { list-style: decimal; padding-left: 1.5em; }
+.prose-note blockquote { border-left: 3px solid #d4d4d8; padding-left: 1em; color: #52525b; }
+.prose-note code { background: #f4f4f5; border-radius: 4px; padding: 0.1em 0.3em; font-size: 0.9em; }
+.prose-note pre { background: #18181b; color: #f4f4f5; border-radius: 6px; padding: 0.8em 1em; }
+.prose-note pre code { background: none; padding: 0; }
+.prose-note a { color: #059669; text-decoration: underline; }

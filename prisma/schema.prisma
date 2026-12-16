@@ -1,0 +1,70 @@
+// 알로노트 데이터 모델 (첫 버전)
+// [추측] 표시가 붙은 부분은 요구사항이 확정되지 않아 임시로 정한 것입니다.
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+/// 노트북: 노트를 묶는 폴더 (에버노트의 노트북과 같은 개념)
+model Notebook {
+  id        String   @id @default(cuid())
+  name      String
+  /// [추측] 에버노트의 "스택"처럼 노트북을 한 단계 더 묶을 때 쓰는 이름
+  stack     String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  notes     Note[]
+}
+
+/// 노트의 양식. [추측] 처음 요구사항(할일, 웹 스크랩, 다양한 양식)을 보고 정한 목록
+enum NoteKind {
+  NOTE
+  TODO
+  WEB_CLIP
+  MEETING
+  PROJECT
+}
+
+model Note {
+  id          String    @id @default(cuid())
+  title       String    @default("")
+  kind        NoteKind  @default(NOTE)
+  /// Tiptap(ProseMirror) 문서 JSON
+  contentJson Json      @default("{\"type\":\"doc\",\"content\":[]}")
+  /// 검색용 평문 (저장할 때 contentJson에서 추출)
+  contentText String    @default("")
+  /// 웹 스크랩이나 에버노트에서 가져온 노트의 원래 주소
+  sourceUrl   String?
+  /// 에버노트 ENEX 가져오기 때 원본 노트를 구분하는 값 [추측]
+  importedFrom String?
+  notebookId  String?
+  notebook    Notebook? @relation(fields: [notebookId], references: [id], onDelete: SetNull)
+  tags        NoteTag[]
+  /// 휴지통으로 보낸 시각 (null이면 활성 노트)
+  trashedAt   DateTime?
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+
+  @@index([notebookId])
+  @@index([updatedAt])
+}
+
+model Tag {
+  id    String    @id @default(cuid())
+  name  String    @unique
+  notes NoteTag[]
+}
+
+model NoteTag {
+  noteId String
+  tagId  String
+  note   Note   @relation(fields: [noteId], references: [id], onDelete: Cascade)
+  tag    Tag    @relation(fields: [tagId], references: [id], onDelete: Cascade)
+
+  @@id([noteId, tagId])
+}
