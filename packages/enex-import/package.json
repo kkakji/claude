@@ -1,0 +1,23 @@
+{
+  "name": "@allonote/enex-import",
+  "version": "0.1.0",
+  "private": true,
+  "description": "에버노트 내보내기(.enex) 파일을 읽어 알로노트 노트 데이터로 바꾸는 독립 모듈",
+  "type": "module",
+  "main": "./src/index.ts",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "test": "tsx --test test/*.test.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "htmlparser2": "^12.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "tsx": "^4.20.0",
+    "typescript": "^5.9.0"
+  }
+}

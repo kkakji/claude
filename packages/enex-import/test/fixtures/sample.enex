@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE en-export SYSTEM "http://xml.evernote.com/pub/evernote-export4.dtd">
+<en-export export-date="20261201T090000Z" application="Evernote" version="10.0">
+  <note>
+    <title>회의 메모 &amp; 할 일</title>
+    <created>20240105T013000Z</created>
+    <updated>20240106T104512Z</updated>
+    <tag>업무</tag>
+    <tag>회의</tag>
+    <note-attributes>
+      <author>샘플 작성자</author>
+    </note-attributes>
+    <content><![CDATA[<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE en-note SYSTEM "http://xml.evernote.com/pub/enml2.dtd">
+<en-note><h1>주간 회의</h1><div>참석: 가, 나&nbsp;다</div><div><en-todo checked="true"/>자료 공유</div><div><en-todo checked="false"/>일정 확정</div><div><en-media hash="2cd8bde463f5d82aae0f0cec061d6b8f" type="image/png"/></div><div><en-media hash="a359089e60049eba382df25fcc1fab25" type="text/plain"/></div><div><a href="javascript:alert(1)" onclick="x()">나쁜 링크</a> <a href="https://example.com/doc">좋은 링크</a></div><en-crypt hint="비밀번호 힌트" cipher="AES" length="128">RU5DMEVOQzA=</en-crypt><script>alert(1)</script></en-note>]]></content>
+    <resource>
+      <data encoding="base64">
+iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8
+z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==
+      </data>
+      <mime>image/png</mime>
+      <width>1</width>
+      <height>1</height>
+      <resource-attributes><file-name>pixel.png</file-name></resource-attributes>
+    </resource>
+    <resource>
+      <data encoding="base64">
+7IOY7ZSMIOyyqOu2gCDtjIzsnbzsnoXri4jri6QuCg==
+      </data>
+      <mime>text/plain</mime>
+      <resource-attributes><file-name>메모.txt</file-name></resource-attributes>
+    </resource>
+    <task>
+      <title>보고서 제출</title>
+      <created>20240105T013100Z</created>
+      <updated>20240105T013100Z</updated>
+      <taskStatus>open</taskStatus>
+      <inNote>true</inNote>
+      <taskFlag>false</taskFlag>
+      <sortWeight>A</sortWeight>
+      <noteLevelID>sample-task-1</noteLevelID>
+      <taskGroupNoteLevelID>sample-group-1</taskGroupNoteLevelID>
+      <dueDate>20240110T090000Z</dueDate>
+    </task>
+  </note>
+  <note>
+    <title>웹 스크랩 예시</title>
+    <created>20230315T120000Z</created>
+    <updated>20230315T120000Z</updated>
+    <note-attributes>
+      <source-url>https://example.com/article</source-url>
+      <source>web.clip7</source>
+    </note-attributes>
+    <content><![CDATA[<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE en-note SYSTEM "http://xml.evernote.com/pub/enml2.dtd"><en-note style="word-wrap: break-word;"><div style="font-size: 14px;"><p>스크랩한 <b>본문</b>입니다.</p><table><tr><td>칸1</td><td>칸2</td></tr></table></div></en-note>]]></content>
+  </note>
+</en-export>
